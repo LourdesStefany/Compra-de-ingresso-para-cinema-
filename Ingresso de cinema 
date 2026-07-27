@@ -1,0 +1,146 @@
+import java.util.ArrayList;
+
+import java.util.Scanner;
+
+
+
+public class CinemaIngresso {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+
+
+        // Lista de filmes usando ArrayList
+
+        ArrayList<String> filmes = new ArrayList<>();
+
+        filmes.add("1 - Vingadores: Ultimato");
+
+        filmes.add("2 - Avatar 2");
+
+        filmes.add("3 - Oppenheimer");
+
+        filmes.add("4 - Toy Story 4");
+
+
+
+        // Sessões pré-definidas
+
+        ArrayList<String> sessoes = new ArrayList<>();
+
+        sessoes.add("1 - 14:00");
+
+        sessoes.add("2 - 16:30");
+
+        sessoes.add("3 - 19:00");
+
+        sessoes.add("4 - 21:30");
+System.out.println("=== CINEMA - COMPRA DE INGRESSO ===");
+
+
+
+        // --- Escolha do Filme ---
+
+        System.out.println("\nEscolha um filme:");
+
+        for (String f : filmes) {
+
+            System.out.println(f);
+
+        }
+
+
+
+        int escolhaFilme;
+
+        while (true) {
+
+            System.out.print("Digite o número do filme: ");
+
+            escolhaFilme = sc.nextInt();
+
+            if (escolhaFilme >= 1 && escolhaFilme <= filmes.size()) {
+
+                break;
+
+            } else {
+
+                System.out.println("Opção inválida! Tente novamente.");
+
+            }
+
+        }
+ // --- Escolha da Sessão ---
+
+        System.out.println("\nEscolha a sessão:");
+
+        for (String s : sessoes) {
+
+            System.out.println(s);
+
+        }
+
+
+
+        int escolhaSessao;
+
+        while (true) {
+
+            System.out.print("Digite o número da sessão: ");
+
+            escolhaSessao = sc.nextInt();
+
+            if (escolhaSessao >= 1 && escolhaSessao <= sessoes.size()) {
+
+                break;
+
+            } else {
+
+                System.out.println("Opção inválida! Tente novamente.");
+
+            }
+
+        }
+
+
+
+        // --- Quantidade de ingressos ---
+
+        System.out.print("\nQuantidade de ingressos inteiros (R$ 32): ");
+
+        int qtdInteira = sc.nextInt();
+System.out.print("Quantidade de ingressos meia (R$ 16): ");
+
+        int qtdMeia = sc.nextInt();
+
+
+
+        // --- Cálculo do total ---
+
+        double total = (qtdInteira * 32) + (qtdMeia * 16);
+
+
+
+        // --- Resultado Final ---
+
+        System.out.println("\n=== RESUMO DA COMPRA ===");
+
+        System.out.println("Filme: " + filmes.get(escolhaFilme - 1));
+
+        System.out.println("Sessão: " + sessoes.get(escolhaSessao - 1));
+
+        System.out.println("Inteiras: " + qtdInteira);
+
+        System.out.println("Meias: " + qtdMeia);
+
+        System.out.println("TOTAL A PAGAR: R$ " + total);
+
+
+
+        sc.close();
+
+    }
+
+}
