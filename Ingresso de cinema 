@@ -1,146 +1,104 @@
 import java.util.ArrayList;
-
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
-
-
 public class CinemaIngresso {
-
     public static void main(String[] args) {
-
         Scanner sc = new Scanner(System.in);
 
-
-
         // Lista de filmes usando ArrayList
-
         ArrayList<String> filmes = new ArrayList<>();
-
         filmes.add("1 - Vingadores: Ultimato");
-
         filmes.add("2 - Avatar 2");
-
         filmes.add("3 - Oppenheimer");
-
         filmes.add("4 - Toy Story 4");
 
-
-
         // Sessões pré-definidas
-
         ArrayList<String> sessoes = new ArrayList<>();
-
         sessoes.add("1 - 14:00");
-
         sessoes.add("2 - 16:30");
-
         sessoes.add("3 - 19:00");
-
         sessoes.add("4 - 21:30");
-System.out.println("=== CINEMA - COMPRA DE INGRESSO ===");
 
-
+        System.out.println("=== CINEMA - COMPRA DE INGRESSO ===");
 
         // --- Escolha do Filme ---
-
         System.out.println("\nEscolha um filme:");
-
         for (String f : filmes) {
-
             System.out.println(f);
-
         }
 
-
-
-        int escolhaFilme;
-
+        int escolhaFilme = 0;
         while (true) {
+            try {
+                System.out.print("Digite o número do filme: ");
+                escolhaFilme = sc.nextInt();
+                sc.nextLine(); // Limpa o buffer do teclado
 
-            System.out.print("Digite o número do filme: ");
-
-            escolhaFilme = sc.nextInt();
-
-            if (escolhaFilme >= 1 && escolhaFilme <= filmes.size()) {
-
-                break;
-
-            } else {
-
-                System.out.println("Opção inválida! Tente novamente.");
-
+                if (escolhaFilme >= 1 && escolhaFilme <= filmes.size()) {
+                    break;
+                } else {
+                    System.out.println("Opção inválida! Tente novamente.");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Erro: Digite apenas números inteiros!");
+                sc.nextLine(); // Limpa o texto inválido do buffer
             }
-
         }
- // --- Escolha da Sessão ---
 
+        // --- Escolha da Sessão ---
         System.out.println("\nEscolha a sessão:");
-
         for (String s : sessoes) {
-
             System.out.println(s);
-
         }
 
-
-
-        int escolhaSessao;
-
+        int escolhaSessao = 0;
         while (true) {
+            try {
+                System.out.print("Digite o número da sessão: ");
+                escolhaSessao = sc.nextInt();
+                sc.nextLine(); // Limpa o buffer do teclado
 
-            System.out.print("Digite o número da sessão: ");
-
-            escolhaSessao = sc.nextInt();
-
-            if (escolhaSessao >= 1 && escolhaSessao <= sessoes.size()) {
-
-                break;
-
-            } else {
-
-                System.out.println("Opção inválida! Tente novamente.");
-
+                if (escolhaSessao >= 1 && escolhaSessao <= sessoes.size()) {
+                    break;
+                } else {
+                    System.out.println("Opção inválida! Tente novamente.");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Erro: Digite apenas números inteiros!");
+                sc.nextLine(); // Limpa o texto inválido do buffer
             }
-
         }
-
-
 
         // --- Quantidade de ingressos ---
+        int qtdInteira = 0;
+        int qtdMeia = 0;
 
-        System.out.print("\nQuantidade de ingressos inteiros (R$ 32): ");
-
-        int qtdInteira = sc.nextInt();
-System.out.print("Quantidade de ingressos meia (R$ 16): ");
-
-        int qtdMeia = sc.nextInt();
-
-
+        while (true) {
+            try {
+                System.out.print("\nQuantidade de ingressos inteiros (R$ 32): ");
+                qtdInteira = sc.nextInt();
+                System.out.print("Quantidade de ingressos meia (R$ 16): ");
+                qtdMeia = sc.nextInt();
+                sc.nextLine(); // Limpa o buffer do teclado
+                break;
+            } catch (InputMismatchException e) {
+                System.out.println("Erro: Digite valores numéricos válidos para os ingressos.");
+                sc.nextLine(); // Limpa o buffer
+            }
+        }
 
         // --- Cálculo do total ---
-
-        double total = (qtdInteira * 32) + (qtdMeia * 16);
-
-
+        double total = (qtdInteira * 32.0) + (qtdMeia * 16.0);
 
         // --- Resultado Final ---
-
         System.out.println("\n=== RESUMO DA COMPRA ===");
-
         System.out.println("Filme: " + filmes.get(escolhaFilme - 1));
-
         System.out.println("Sessão: " + sessoes.get(escolhaSessao - 1));
-
         System.out.println("Inteiras: " + qtdInteira);
-
         System.out.println("Meias: " + qtdMeia);
-
-        System.out.println("TOTAL A PAGAR: R$ " + total);
-
-
+        System.out.printf("TOTAL A PAGAR: R$ %.2f\n", total);
 
         sc.close();
-
     }
-
 }
