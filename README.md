@@ -13,5 +13,5 @@ PAPEL DO ARRAYLIST NO PROJETO
 
 🔹Flexibilidade: Permite expandir o número de ingressos vendidos sem precisar definir um tamanho fixo inicial.
 
-🔹Manipulação de Dados: Facilita a busca, adição e remoção de assentos ou sessões de forma rápida através dos métodos nativos da linguagem.
+🔹Manipulação de dados: Facilita a busca, adição e remoção de assentos ou sessões de forma rápida através dos métodos nativos da linguagem.
 
