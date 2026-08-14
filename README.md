@@ -3,13 +3,15 @@ Este projeto é um sistema básico de bilheteria para cinema desenvolvido em Jav
 
 RECURSOS PRINCIPAIS 
 
-🔹gerenciamento de sessões: Cadastro e listagem de filmes, horários e salas disponíveis.
+🔹Gerenciamento de sessões: Cadastro e listagem de filmes, horários e salas disponíveis.
 
-🔹Venda de Ingressos: Escolha de assentos, cálculo de valores (inteira e meia-entrada) e emissão do bilhete.
+🔹Venda de ingressos: Escolha de assentos, cálculo de valores (inteira e meia-entrada) e emissão do bilhete.
 
-🔹Controle de Ocupação: Uso de ArrayList para salvar os ingressos vendidos e atualizar em tempo real a lista de assentos disponíveis.
+🔹Controle de ocupação: Uso de ArrayList para salvar os ingressos vendidos e atualizar em tempo real a lista de assentos disponíveis.
 
-🔹Papel do ArrayList no Projeto Flexibilidade: Permite expandir o número de ingressos vendidos sem precisar definir um tamanho fixo inicial.
+PAPEL DO ARRAYLIST NO PROJETO 
+
+🔹Flexibilidade: Permite expandir o número de ingressos vendidos sem precisar definir um tamanho fixo inicial.
 
 🔹Manipulação de Dados: Facilita a busca, adição e remoção de assentos ou sessões de forma rápida através dos métodos nativos da linguagem.
 
